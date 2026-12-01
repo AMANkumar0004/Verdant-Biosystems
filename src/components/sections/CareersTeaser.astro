@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import { disciplines } from '../../data/careers';
+import team from '../../assets/images/log-handling.jpg';
+---
+
+<section id="careers" class="on-dark relative isolate overflow-hidden bg-forest-deep text-ivory" aria-labelledby="careers-title">
+  <div class="absolute inset-0 -z-10">
+    <div class="media size-full !bg-forest-deep">
+      <div class="parallax-layer" data-parallax>
+        <Picture
+          src={team}
+          formats={['avif']}
+          fallbackFormat="webp"
+          quality={62}
+          widths={[720, 1080, 1440, 1920, 2560]}
+          sizes="(max-aspect-ratio: 1/1) 180vh, 100vw"
+          alt=""
+          pictureAttributes={{ class: 'contents' }}
+        />
+      </div>
+    </div>
+    <div class="absolute inset-0 bg-forest/30 mix-blend-multiply"></div>
+    <div class="absolute inset-0 bg-linear-to-r from-forest-deep/92 via-forest-deep/68 to-forest-deep/40"></div>
+  </div>
+
+  <div class="shell section-space grid gap-14 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <p class="eyebrow text-lime" data-reveal>Careers</p>
+      <h2 id="careers-title" class="display-section mt-7" data-split>Build the future with us.</h2>
+      <p class="lead mt-7 max-w-lg text-ivory/84" data-reveal>
+        Biomass manufacturing needs people who like real problems: engineers, operators, scientists and organizers who
+        want their work to produce something tangible and useful.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal>
+        <Button href="/careers/" variant="lime">Explore careers</Button>
+        <Button href="/careers/#apply" variant="ghost-light">Join our team</Button>
+      </div>
+    </div>
+
+    <ul class="self-end lg:col-span-5 lg:col-start-8" data-reveal-group>
+      {
+        disciplines.map(({ icon: Icon, title, text }) => (
+          <li class="flex gap-5 border-t border-ivory/20 py-6" data-reveal>
+            <Icon size={24} stroke-width={1.35} class="mt-1 shrink-0 text-lime" aria-hidden="true" />
+            <div>
+              <h3 class="font-display text-lg font-bold">{title}</h3>
+              <p class="mt-1.5 text-sm text-ivory/75">{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

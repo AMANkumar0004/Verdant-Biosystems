@@ -1,0 +1,92 @@
+---
+import { Menu } from '@lucide/astro';
+import Logo from '../brand/Logo.astro';
+import Button from '../ui/Button.astro';
+import { isActivePath, mainNav } from '../../config/site';
+
+const { pathname } = Astro.url;
+---
+
+<header
+  data-header
+  class="group/header on-dark fixed inset-x-0 top-0 z-50 text-ivory transition-[background-color,color,box-shadow] duration-500 ease-premium data-scrolled:bg-ivory/94 data-scrolled:text-forest data-scrolled:shadow-[0_1px_0_rgb(16_43_33/0.1),0_12px_40px_-24px_rgb(16_43_33/0.35)] data-scrolled:backdrop-blur-xl"
+>
+  <div
+    class="shell flex h-20 items-center justify-between gap-6 transition-[height] duration-500 ease-premium group-data-scrolled/header:h-[4.5rem] md:h-24"
+  >
+    <Logo />
+
+    <nav aria-label="Main" class="hidden xl:block">
+      <ul class="flex items-center gap-1">
+        {
+          mainNav.map(({ label, href }) => {
+            const active = isActivePath(pathname, href);
+            return (
+              <li>
+                <a
+                  href={href}
+                  aria-current={pathname === href ? 'page' : active ? 'true' : undefined}
+                  class="group/link relative flex min-h-11 items-center px-3 text-[0.8125rem] font-medium tracking-wide 2xl:px-4"
+                >
+                  <span class:list={['transition-opacity', !active && 'opacity-82 group-hover/link:opacity-100']}>
+                    {label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      'absolute inset-x-3 bottom-1 h-px origin-left bg-current transition-transform duration-500 ease-premium 2xl:inset-x-4',
+                      active ? 'scale-x-100' : 'scale-x-0 group-hover/link:scale-x-100',
+                    ]}
+                  />
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      class="absolute bottom-[0.1rem] left-3 size-[5px] rounded-full bg-lime group-data-scrolled/header:bg-moss 2xl:left-4"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <Button
+        href="/contact/"
+        variant="lime"
+        class="hidden !min-h-12 !gap-4 sm:inline-flex [&_.btn-chip]:!size-9 group-data-scrolled/header:![--btn-bg:var(--color-forest)] group-data-scrolled/header:![--btn-fg:var(--color-ivory)] group-data-scrolled/header:![--btn-chip:var(--color-lime)] group-data-scrolled/header:![--btn-chip-fg:var(--color-forest)]"
+      >
+        Contact Us
+      </Button>
+      <button
+        type="button"
+        data-menu-open
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+        class="grid size-12 cursor-pointer place-items-center rounded-sm border border-current/30 xl:hidden"
+      >
+        <Menu size={22} stroke-width={1.5} aria-hidden="true" />
+        <span class="sr-only">Open menu</span>
+      </button>
+      <noscript>
+        <a href="#site-footer" class="text-xs font-semibold tracking-widest uppercase underline xl:hidden">Menu</a>
+      </noscript>
+    </div>
+  </div>
+  <div
+    aria-hidden="true"
+    data-progress
+    class="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-moss opacity-0 group-data-scrolled/header:opacity-100"
+  >
+  </div>
+</header>
+
+<noscript>
+  <style>
+    [data-menu-open] {
+      display: none !important;
+    }
+  </style>
+</noscript>

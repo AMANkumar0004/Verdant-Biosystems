@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Sustainability from '../components/sections/Sustainability.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import hero from '../assets/images/timber-stacks.jpg';
+
+const questions = [
+  {
+    question: 'Where does the biomass come from?',
+    answer:
+      'Origin shapes environmental value. We look at whether a material is a residue or by-product, how it is collected and what would otherwise happen to it.',
+  },
+  {
+    question: 'What does processing require?',
+    answer:
+      'Drying, size reduction and forming all use energy. Process design aims to avoid unnecessary steps and to recover value where it is practical.',
+  },
+  {
+    question: 'What stays in the field or forest?',
+    answer:
+      'Some residue protects soil and supports habitats. Responsible utilization means not treating every tonne as available.',
+  },
+  {
+    question: 'How will we report progress?',
+    answer:
+      'With measured data and a stated source. We would rather publish nothing than publish a number or label we cannot support.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sustainability"
+  description="Biomass utilization, responsible manufacturing, resource efficiency and environmental responsibility at Verdant Biosystems."
+>
+  <PageHero
+    current="Sustainability"
+    eyebrow="Sustainability"
+    title="Resourceful by design."
+    intro="Sustainability is not a layer added at the end. It is a set of choices made in sourcing, process design and daily operation."
+    image={hero}
+    alt="Long stacks of harvested logs along a forest track under a blue sky"
+  />
+  <Sustainability showLink={false} />
+
+  <section class="section-space bg-ivory" aria-labelledby="questions-title">
+    <div class="shell">
+      <SectionHeading
+        id="questions-title"
+        eyebrow="Our questions"
+        title="What we ask of every resource."
+        intro="Honest questions lead to better decisions than broad claims."
+      />
+      <dl class="mt-16">
+        {
+          questions.map(({ question, answer }) => (
+            <div class="grid gap-4 border-t border-forest/18 py-9 lg:grid-cols-12" data-reveal>
+              <dt class="display-card font-display text-forest lg:col-span-6">{question}</dt>
+              <dd class="max-w-xl text-charcoal/75 lg:col-span-5 lg:col-start-8">{answer}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Have biomass to share?"
+    text="If you manage agricultural or forestry residues, talk to us about whether they could become a feedstock."
+    primary={{ label: 'Contact our team', href: '/contact/?subject=Feedstock%20supply' }}
+  />
+</BaseLayout>

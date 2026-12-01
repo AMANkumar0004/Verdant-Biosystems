@@ -1,0 +1,110 @@
+---
+import { X } from '@lucide/astro';
+import Logo from '../brand/Logo.astro';
+import Button from '../ui/Button.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import { isActivePath, mainNav, site } from '../../config/site';
+
+const { pathname } = Astro.url;
+---
+
+<dialog id="mobile-menu" class="menu on-dark" aria-label="Site menu" data-lenis-prevent>
+  <div class="menu-panel">
+    <div class="shell flex h-20 shrink-0 items-center justify-between md:h-24">
+      <Logo />
+      <button
+        type="button"
+        data-menu-close
+        class="grid size-12 cursor-pointer place-items-center rounded-sm border border-ivory/30"
+      >
+        <X size={22} stroke-width={1.5} aria-hidden="true" />
+        <span class="sr-only">Close menu</span>
+      </button>
+    </div>
+
+    <div class="shell grid flex-1 content-between gap-10 pt-2 pb-8 md:grid-cols-12">
+      <nav aria-label="Mobile" class="md:col-span-8">
+        <ul>
+          {
+            mainNav.map(({ label, href }, index) => {
+              const active = isActivePath(pathname, href);
+              return (
+                <li class="menu-item border-b border-ivory/12" style={`--i:${index}`}>
+                  <a
+                    href={href}
+                    aria-current={pathname === href ? 'page' : undefined}
+                    class="flex min-h-14 items-baseline gap-4 py-2.5 font-display text-[clamp(1.65rem,6.6vw,3rem)] leading-tight font-bold tracking-tight"
+                  >
+                    <span class="w-6 font-sans text-[0.6875rem] font-semibold tracking-widest text-lime/80" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <span class={active ? 'text-lime' : undefined}>{label}</span>
+                    {active && <span class="ml-auto size-2 self-center rounded-full bg-lime" aria-hidden="true" />}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <div class="menu-item flex flex-col justify-end gap-6 md:col-span-4" style="--i:7">
+        <p class="max-w-xs font-display text-lg text-ivory/80">{site.tagline}</p>
+        <Button href="/contact/" variant="lime" class="w-full sm:w-fit">Contact Us</Button>
+        <SocialLinks tone="dark" />
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--color-ivory);
+  }
+
+  .menu::backdrop {
+    background: transparent;
+  }
+
+  .menu-panel {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: radial-gradient(120% 80% at 100% 0%, #1d4635 0%, var(--color-forest) 45%, var(--color-forest-deep) 100%);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.65s var(--ease-swift);
+  }
+
+  .menu[data-open] .menu-panel {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .menu-item {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .menu[data-open] .menu-item {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.6s var(--ease-premium) calc(0.25s + var(--i) * 0.045s),
+      transform 0.8s var(--ease-premium) calc(0.25s + var(--i) * 0.045s);
+  }
+</style>

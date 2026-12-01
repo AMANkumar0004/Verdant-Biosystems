@@ -1,0 +1,112 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import Logo from '../brand/Logo.astro';
+import Button from '../ui/Button.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+import ContactDetails from '../contact/ContactDetails.astro';
+import { legalNav, mainNav, site } from '../../config/site';
+import { products } from '../../data/products';
+
+const year = new Date().getFullYear();
+const columnTitle = 'mb-5 text-[0.6875rem] font-semibold tracking-[0.2em] text-lime uppercase';
+const link =
+  'inline-flex min-h-9 items-center text-[0.9375rem] text-ivory/78 underline decoration-transparent underline-offset-4 transition-colors hover:text-ivory hover:decoration-lime';
+---
+
+<footer id="site-footer" data-footer class="on-dark relative overflow-hidden bg-forest text-ivory">
+  <div class="shell pt-20 md:pt-28">
+    <div class="grid items-end gap-10 border-b border-ivory/15 pb-16 md:pb-20 lg:grid-cols-12">
+      <h2 class="display-section lg:col-span-9" data-split>
+        Engineering a <span class="text-lime">sustainable</span> tomorrow.
+      </h2>
+      <div class="lg:col-span-3 lg:justify-self-end" data-reveal>
+        <Button href="/contact/" variant="lime">Start a conversation</Button>
+      </div>
+    </div>
+
+    <div class="grid gap-x-8 gap-y-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <Logo />
+        <p class="mt-5 max-w-sm text-[0.9375rem] text-ivory/70">{site.description}</p>
+        <div class="mt-8">
+          <SocialLinks tone="dark" />
+        </div>
+      </div>
+
+      <nav aria-label="Footer" class="lg:col-span-2">
+        <h3 class={columnTitle}>Navigate</h3>
+        <ul>
+          {
+            mainNav.map(({ label, href }) => (
+              <li>
+                <a href={href} class={link}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Products" class="lg:col-span-3">
+        <h3 class={columnTitle}>Products</h3>
+        <ul>
+          {
+            products.map(({ slug, name }) => (
+              <li>
+                <a href={`/products/${slug}/`} class={link}>
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-3">
+        <h3 class={columnTitle}>Contact</h3>
+        <ContactDetails tone="dark" compact />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-5 border-t border-ivory/15 py-7 text-sm text-ivory/65 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <ul class="flex flex-wrap items-center gap-x-7 gap-y-2">
+        {
+          legalNav.map(({ label, href }) => (
+            <li>
+              <a href={href} class={link}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="#main" class={`${link} gap-2`}>
+            Back to top <ArrowUp size={15} stroke-width={1.5} aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="pointer-events-none overflow-hidden select-none">
+    <svg viewBox="0 0 1000 150" class="block w-full" data-footer-mark>
+      <defs>
+        <linearGradient id="footer-fade" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#b8d89c" stop-opacity="0.42"></stop>
+          <stop offset="1" stop-color="#b8d89c" stop-opacity="0.03"></stop>
+        </linearGradient>
+      </defs>
+      <text
+        x="500"
+        y="150"
+        text-anchor="middle"
+        textLength="970"
+        lengthAdjust="spacingAndGlyphs"
+        fill="url(#footer-fade)"
+        style="font-family: var(--font-manrope); font-weight: 800; font-size: 196px; letter-spacing: -0.02em">VERDANT</text
+      >
+    </svg>
+  </div>
+</footer>

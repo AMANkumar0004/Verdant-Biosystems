@@ -1,0 +1,37 @@
+---
+import ContactDetails from '../contact/ContactDetails.astro';
+import MapPlaceholder from '../contact/MapPlaceholder.astro';
+import ContactForm from '../forms/ContactForm.astro';
+import SocialLinks from '../ui/SocialLinks.astro';
+---
+
+<section id="contact" class="section-space bg-white" aria-labelledby="contact-title">
+  <div class="shell">
+    <div class="grid gap-x-16 gap-y-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow text-moss" data-reveal>Contact</p>
+        <h2 id="contact-title" class="display-section mt-7 text-forest" data-split>Let's talk materials.</h2>
+        <p class="lead mt-6 max-w-md text-charcoal/75" data-reveal>
+          Tell us about your application, supply requirement or partnership idea, and we will direct it to the right
+          people.
+        </p>
+        <div class="mt-9" data-reveal>
+          <ContactDetails />
+          <h3 class="mt-9 mb-4 text-[0.6875rem] font-semibold tracking-[0.18em] text-charcoal/65 uppercase">Follow us</h3>
+          <SocialLinks />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-sm bg-ivory p-6 sm:p-9 lg:p-12" data-reveal>
+          <h3 class="display-card mb-6 font-display text-forest">Send an enquiry</h3>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 md:mt-24" data-reveal>
+      <MapPlaceholder />
+    </div>
+  </div>
+</section>

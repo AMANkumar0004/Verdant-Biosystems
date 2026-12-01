@@ -1,0 +1,71 @@
+---
+import ProductCard from './ProductCard.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import { products } from '../../data/products';
+
+interface Props {
+  /**
+   * "showcase" is the home layout (swipeable on phones, with a heading).
+   * "catalogue" is the plain grid used on the Products page.
+   */
+  variant?: 'showcase' | 'catalogue';
+}
+
+const { variant = 'showcase' } = Astro.props;
+const showcase = variant === 'showcase';
+---
+
+<section id="products" class="section-space bg-white" aria-labelledby="products-title">
+  <div class="shell">
+    {
+      showcase ? (
+        <SectionHeading
+          id="products-title"
+          eyebrow="What we make"
+          title="Materials made from renewable resources."
+          intro="Product families built around biomass: from fuels and feedstock to engineered materials. Specifications are agreed around your application."
+        />
+      ) : (
+        <SectionHeading
+          id="products-title"
+          eyebrow="Product families"
+          title="Explore the range."
+          intro="Each category is indicative. Talk to us about grades, formats and availability for your application."
+        />
+      )
+    }
+
+    <ul
+      class:list={[
+        'mt-14 md:mt-20',
+        showcase
+          ? '-mx-[clamp(1.25rem,4.5vw,4.5rem)] flex snap-x snap-mandatory scroll-px-[clamp(1.25rem,4.5vw,4.5rem)] gap-5 overflow-x-auto px-[clamp(1.25rem,4.5vw,4.5rem)] pb-4 [scrollbar-width:thin] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-x-8 md:gap-y-16 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3'
+          : 'grid gap-x-8 gap-y-14 md:grid-cols-2 md:gap-y-16 lg:grid-cols-3',
+      ]}
+      data-reveal-group
+    >
+      {
+        products.map((product) => (
+          <li class:list={[showcase && 'w-[82%] shrink-0 snap-start sm:w-[58%] md:w-auto']}>
+            <ProductCard product={product} />
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      showcase && (
+        <>
+          <p class="mt-2 text-xs tracking-widest text-charcoal/65 uppercase md:hidden">Swipe to see more</p>
+          <div class="mt-12 flex flex-col gap-6 border-t border-forest/15 pt-8 md:mt-20 md:flex-row md:items-center md:justify-between" data-reveal>
+            <p class="max-w-xl text-charcoal/72">
+              Product categories are indicative. Contact our team to discuss formats, grades and specifications.
+            </p>
+            <Button href="/products/" variant="forest">View all products</Button>
+          </div>
+        </>
+      )
+    }
+  </div>
+</section>

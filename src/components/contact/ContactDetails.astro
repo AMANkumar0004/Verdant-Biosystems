@@ -1,0 +1,84 @@
+---
+import { Mail, MapPin, MessageCircle, Phone } from '@lucide/astro';
+import { site } from '../../config/site';
+
+interface Props {
+  tone?: 'light' | 'dark';
+  compact?: boolean;
+}
+
+const { tone = 'light', compact = false } = Astro.props;
+const { address, email, phone, whatsapp } = site.contact;
+const dark = tone === 'dark';
+
+const items = [
+  { icon: MapPin, label: 'Company address', value: address, href: '', placeholder: 'Address to be added' },
+  {
+    icon: Mail,
+    label: 'Business email',
+    value: email,
+    href: email && `mailto:${email}`,
+    placeholder: 'Email address to be added',
+  },
+  {
+    icon: Phone,
+    label: 'Phone',
+    value: phone,
+    href: phone && `tel:${phone.replace(/[^+\d]/g, '')}`,
+    placeholder: 'Phone number to be added',
+  },
+  {
+    icon: MessageCircle,
+    label: 'WhatsApp',
+    value: whatsapp && 'Message us on WhatsApp',
+    href: whatsapp && `https://wa.me/${whatsapp.replace(/\D/g, '')}`,
+    placeholder: 'WhatsApp link to be added',
+  },
+];
+---
+
+<ul class:list={[compact ? 'space-y-4' : dark ? 'divide-y divide-ivory/15' : 'divide-y divide-forest/15']}>
+  {
+    items.map(({ icon: Icon, label, value, href, placeholder }) => (
+      <li class:list={['flex items-start gap-4', !compact && 'py-5']}>
+        <span
+          class:list={[
+            'grid shrink-0 place-items-center rounded-sm',
+            compact ? 'mt-0.5 size-5' : 'size-11',
+            !compact && (dark ? 'bg-ivory/10' : 'bg-sage'),
+            dark ? 'text-lime' : 'text-forest',
+          ]}
+        >
+          <Icon size={compact ? 16 : 19} stroke-width={1.5} aria-hidden="true" />
+        </span>
+        <div class="min-w-0">
+          <p
+            class:list={
+              compact ? 'sr-only' : ['text-[0.6875rem] font-semibold tracking-[0.18em] uppercase', dark ? 'text-ivory/65' : 'text-charcoal/65']
+            }
+          >
+            {label}
+          </p>
+          {value ? (
+            href ? (
+              <a
+                href={href}
+                class="break-words underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
+                target={href.startsWith('https') ? '_blank' : undefined}
+                rel={href.startsWith('https') ? 'noopener noreferrer' : undefined}
+              >
+                {value}
+              </a>
+            ) : (
+              <p class="whitespace-pre-line">{value}</p>
+            )
+          ) : (
+            <p class:list={['italic', dark ? 'text-ivory/65' : 'text-charcoal/65', compact && 'text-sm']}>
+              {placeholder}
+            </p>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ul>

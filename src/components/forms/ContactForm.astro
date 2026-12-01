@@ -1,0 +1,26 @@
+---
+import Field from './Field.astro';
+import FormShell from './FormShell.astro';
+import { site } from '../../config/site';
+
+const form = 'contact';
+---
+
+<FormShell
+  id="contact-form"
+  endpoint={site.forms.contactEndpoint}
+  envName="PUBLIC_CONTACT_ENDPOINT"
+  submitLabel="Send enquiry"
+  successMessage="Thank you. Your enquiry has been sent."
+>
+  <Field form={form} name="name" label="Name" autocomplete="name" required />
+  <Field form={form} name="company" label="Company" autocomplete="organization" />
+  <Field form={form} name="email" label="Email" type="email" autocomplete="email" required />
+  <Field form={form} name="phone" label="Phone" type="tel" autocomplete="tel" />
+  <Field form={form} name="subject" label="Subject" class="sm:col-span-2" required />
+  <Field form={form} name="message" label="Message" type="textarea" class="sm:col-span-2" required />
+  <p class="text-xs text-charcoal/65 sm:col-span-2">
+    We use these details only to respond to your enquiry. See our
+    <a href="/privacy/" class="underline underline-offset-4">Privacy Policy</a>.
+  </p>
+</FormShell>

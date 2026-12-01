@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import Products from '../../components/sections/Products.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import CtaBand from '../../components/sections/CtaBand.astro';
+import hero from '../../assets/images/wood-pellets.jpg';
+
+const steps = [
+  { title: 'Your application', text: 'Share how the material will be used and what it needs to achieve.' },
+  { title: 'Specification', text: 'We discuss feedstock, format, quality measures and packaging.' },
+  { title: 'Evaluation', text: 'Agree how suitability will be assessed before any commitment.' },
+  { title: 'Supply planning', text: 'Align volumes, scheduling and logistics with your operation.' },
+];
+---
+
+<BaseLayout
+  title="Products"
+  description="Explore Verdant Biosystems biomass product families: pellets, processed feedstock, bio-based panels, biochar, moulded fibre and agricultural fibre."
+>
+  <PageHero
+    current="Products"
+    eyebrow="Our products"
+    title="Biomass, made useful."
+    intro="Fuels, feedstocks and engineered materials that begin with renewable resources and are shaped around real industrial needs."
+    image={hero}
+    alt="Dense bed of biomass pellets fading into warm light"
+  />
+  <Products variant="catalogue" />
+
+  <section class="section-space bg-ivory" aria-labelledby="engage-title">
+    <div class="shell">
+      <SectionHeading
+        id="engage-title"
+        eyebrow="Working together"
+        title="Specified around you."
+        intro="We do not sell off the shelf online. Every enquiry starts with a conversation about fit."
+      />
+      <ol class="mt-16 grid gap-x-8 md:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+        {
+          steps.map(({ title, text }, index) => (
+            <li class="border-t-2 border-forest py-8" data-reveal>
+              <span class="text-xs font-semibold tracking-widest text-moss">STEP 0{index + 1}</span>
+              <h3 class="mt-8 font-display text-xl font-bold text-forest">{title}</h3>
+              <p class="mt-3 text-[0.9375rem] text-charcoal/72">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Have a requirement?"
+    text="Tell us the material, volume or performance you are looking for."
+    primary={{ label: 'Make an enquiry', href: '/contact/?subject=Product%20enquiry' }}
+  />
+</BaseLayout>

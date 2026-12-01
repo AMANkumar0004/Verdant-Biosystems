@@ -1,0 +1,79 @@
+---
+import { Upload } from '@lucide/astro';
+import Field from './Field.astro';
+import FormShell from './FormShell.astro';
+import { positions } from '../../data/careers';
+import { site } from '../../config/site';
+
+const form = 'apply';
+---
+
+<FormShell
+  id="application-form"
+  endpoint={site.forms.careersEndpoint}
+  envName="PUBLIC_CAREERS_ENDPOINT"
+  submitLabel="Submit application"
+  successMessage="Thank you. Your application has been sent."
+  multipart
+>
+  <Field form={form} name="name" label="Full name" autocomplete="name" required />
+  <Field form={form} name="email" label="Email" type="email" autocomplete="email" required />
+  <Field form={form} name="phone" label="Phone" type="tel" autocomplete="tel" required />
+  <Field form={form} name="position" label="Position" type="select" options={positions} required />
+  <Field
+    form={form}
+    name="message"
+    label="Message"
+    type="textarea"
+    placeholder="Tell us about your experience and what interests you."
+    class="sm:col-span-2"
+    required
+  />
+
+  <div class="sm:col-span-2">
+    <p class="field-label" id="apply-resume-label">Resume <span aria-hidden="true" class="text-moss">*</span></p>
+    <label
+      for="apply-resume"
+      class="relative mt-2 flex cursor-pointer flex-col items-center gap-3 rounded-sm border border-dashed border-forest/50 bg-ivory px-6 py-9 text-center transition-colors hover:border-forest hover:bg-sage/50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-moss has-aria-invalid:border-[#a4321c] data-dragging:border-forest data-dragging:bg-sage"
+      data-dropzone
+    >
+      <span class="grid size-12 place-items-center rounded-full bg-sage text-forest">
+        <Upload size={20} stroke-width={1.5} aria-hidden="true" />
+      </span>
+      <span class="font-semibold text-forest" data-file-name>Choose a file or drop it here</span>
+      <span class="text-xs text-charcoal/65" id="apply-resume-hint">PDF, DOC or DOCX, up to 5 MB</span>
+      <input
+        id="apply-resume"
+        name="resume"
+        type="file"
+        class="absolute inset-0 size-full cursor-pointer opacity-0"
+        accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        aria-labelledby="apply-resume-label"
+        aria-describedby="apply-resume-hint apply-resume-error"
+        data-max-bytes="5242880"
+        required
+      />
+    </label>
+    <span class="field-error" id="apply-resume-error" data-error-for="resume"></span>
+  </div>
+
+  <div class="sm:col-span-2">
+    <label class="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
+      <input
+        id="apply-consent"
+        type="checkbox"
+        name="consent"
+        value="yes"
+        class="mt-1 size-5 shrink-0 accent-forest"
+        aria-describedby="apply-consent-error"
+        required
+      />
+      <span>
+        I agree to my details being used to assess this application, as described in the
+        <a href="/privacy/" class="underline underline-offset-4">Privacy Policy</a>.
+        <span aria-hidden="true" class="text-moss">*</span>
+      </span>
+    </label>
+    <span class="field-error" id="apply-consent-error" data-error-for="consent"></span>
+  </div>
+</FormShell>

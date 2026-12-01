@@ -1,0 +1,52 @@
+---
+import { Leaf } from '@lucide/astro';
+
+const items = [
+  'Agricultural residues',
+  'Forestry by-products',
+  'Densified biofuels',
+  'Engineered fibre',
+  'Carbon materials',
+  'Bio-based packaging',
+];
+---
+
+<div class="marquee overflow-hidden border-t border-ivory/10 bg-forest py-6 text-ivory">
+  <p class="sr-only">Areas of focus: {items.join(', ')}.</p>
+  <div class="marquee-track flex w-max" aria-hidden="true">
+    {
+      [0, 1].map(() => (
+        <ul class="flex shrink-0 items-center">
+          {items.map((item) => (
+            <li class="flex items-center font-display text-lg font-semibold tracking-tight whitespace-nowrap md:text-2xl">
+              <span class="px-7 md:px-10">{item}</span>
+              <Leaf size={18} stroke-width={1.4} class="text-lime" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

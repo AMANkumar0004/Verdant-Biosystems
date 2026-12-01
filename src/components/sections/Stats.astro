@@ -1,0 +1,20 @@
+---
+import { verifiedStats } from '../../data/sustainability';
+---
+
+{
+  verifiedStats.length > 0 && (
+    <dl class="mt-20 grid gap-px border-y border-ivory/15 sm:grid-cols-2 lg:grid-cols-4">
+      {verifiedStats.map(({ value, suffix, label, source }) => (
+        <div class="flex flex-col py-8 pr-6">
+          <dt class="order-2 mt-2 text-ivory/80">{label}</dt>
+          <dd class="order-1 font-display text-5xl font-extrabold tracking-tight text-lime md:text-6xl">
+            <span data-count={value}>{value.toLocaleString('en-US')}</span>
+            {suffix}
+          </dd>
+          <dd class="order-3 mt-2 text-xs text-ivory/55">Source: {source}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}

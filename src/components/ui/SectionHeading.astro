@@ -1,0 +1,29 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  tone?: 'light' | 'dark';
+  /** Places the intro in a second column on large screens. */
+  split?: boolean;
+  id?: string;
+}
+
+const { eyebrow, title, intro, tone = 'light', split = true, id } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<div class:list={['grid gap-x-12 gap-y-7', split && 'lg:grid-cols-12 lg:items-end']}>
+  <div class:list={[split ? 'lg:col-span-8' : 'max-w-4xl']}>
+    <p class:list={['eyebrow mb-6 md:mb-8', dark ? 'text-lime' : 'text-moss']} data-reveal>{eyebrow}</p>
+    <h2 id={id} class:list={['display-section', dark ? 'text-ivory' : 'text-forest']} data-split>{title}</h2>
+  </div>
+  {
+    (intro || Astro.slots.has('default')) && (
+      <div class:list={[split && 'lg:col-span-4']} data-reveal>
+        {intro && <p class:list={['lead max-w-xl', dark ? 'text-ivory/78' : 'text-charcoal/75']}>{intro}</p>}
+        <slot />
+      </div>
+    )
+  }
+</div>

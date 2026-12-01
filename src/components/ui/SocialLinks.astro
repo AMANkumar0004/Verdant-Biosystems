@@ -1,0 +1,59 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { site } from '../../config/site';
+
+interface Props {
+  tone?: 'light' | 'dark';
+}
+
+const { tone = 'light' } = Astro.props;
+const base = 'grid size-11 place-items-center rounded-full border transition-colors duration-300';
+const dark = tone === 'dark';
+const anyMissing = site.social.some((item) => !item.url);
+---
+
+<div>
+  <ul class="flex flex-wrap gap-3">
+    {
+      site.social.map(({ id, label, url }) => (
+        <li>
+          {url ? (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${site.name} on ${label} (opens in a new tab)`}
+              class:list={[
+                base,
+                dark
+                  ? 'border-ivory/30 text-ivory hover:border-lime hover:bg-lime hover:text-forest'
+                  : 'border-forest/25 text-forest hover:border-forest hover:bg-forest hover:text-ivory',
+              ]}
+            >
+              <SocialIcon id={id} />
+            </a>
+          ) : (
+            <span
+              title={`${label}: profile link to be added`}
+              class:list={[
+                base,
+                'border-dashed',
+                dark ? 'border-ivory/30 text-ivory/65' : 'border-forest/30 text-forest/65',
+              ]}
+            >
+              <SocialIcon id={id} />
+              <span class="sr-only">{label}: profile link to be added</span>
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  {
+    anyMissing && (
+      <p class:list={['mt-3 text-xs', dark ? 'text-ivory/60' : 'text-charcoal/65']}>
+        Social profiles to be added.
+      </p>
+    )
+  }
+</div>

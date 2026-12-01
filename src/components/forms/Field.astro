@@ -1,0 +1,85 @@
+---
+import { ChevronDown } from '@lucide/astro';
+
+interface Props {
+  /** Prefix that keeps ids unique between forms. */
+  form: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  autocomplete?: string;
+  options?: readonly string[];
+  maxlength?: number;
+  placeholder?: string;
+  class?: string;
+}
+
+const {
+  form,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  autocomplete,
+  options = [],
+  maxlength,
+  placeholder,
+  class: className,
+} = Astro.props;
+
+const id = `${form}-${name}`;
+const common = {
+  id,
+  name,
+  required,
+  class: 'field-control',
+  'aria-describedby': `${id}-error`,
+};
+---
+
+<div class={className}>
+  <label class="field-label" for={id}>
+    {label}
+    {
+      required ? (
+        <span aria-hidden="true" class="text-moss">
+          *
+        </span>
+      ) : (
+        <span class="ml-1 font-normal tracking-normal text-charcoal/65 normal-case">(optional)</span>
+      )
+    }
+  </label>
+
+  {
+    type === 'textarea' ? (
+      <textarea {...common} rows="4" maxlength={maxlength ?? 4000} placeholder={placeholder} />
+    ) : type === 'select' ? (
+      <div class="relative">
+        <select {...common}>
+          <option value="">Select an option</option>
+          {options.map((option) => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+        <ChevronDown
+          size={18}
+          stroke-width={1.5}
+          class="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2"
+          aria-hidden="true"
+        />
+      </div>
+    ) : (
+      <input
+        {...common}
+        type={type}
+        autocomplete={autocomplete}
+        maxlength={maxlength ?? 160}
+        placeholder={placeholder}
+        inputmode={type === 'tel' ? 'tel' : undefined}
+      />
+    )
+  }
+  <span class="field-error" id={`${id}-error`} data-error-for={name}></span>
+</div>

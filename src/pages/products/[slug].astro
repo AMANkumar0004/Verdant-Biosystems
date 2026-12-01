@@ -1,0 +1,116 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Picture } from 'astro:assets';
+import { Check, Plus } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import ProductCard from '../../components/sections/ProductCard.astro';
+import Button from '../../components/ui/Button.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import { products, type Product } from '../../data/products';
+
+export const getStaticPaths = (() =>
+  products.map((product) => ({ params: { slug: product.slug }, props: { product } }))) satisfies GetStaticPaths;
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const { name, category, icon: Icon, image, alt, summary, overview, applications, specificationTopics } = product;
+const position = products.findIndex((item) => item.slug === product.slug);
+const related = [1, 2, 3]
+  .map((offset) => products[(position + offset) % products.length]!)
+  .filter((item, index, list) => item.slug !== product.slug && list.indexOf(item) === index);
+const enquiry = `/contact/?subject=${encodeURIComponent(`Enquiry: ${name}`)}`;
+---
+
+<BaseLayout title={name} description={summary}>
+  <PageHero
+    current={name}
+    parent={{ label: 'Products', href: '/products/' }}
+    eyebrow={category}
+    title={name}
+    intro={summary}
+    image={image}
+    alt={alt}
+  />
+
+  <section class="section-space bg-ivory" aria-labelledby="overview-title">
+    <div class="shell grid gap-14 lg:grid-cols-12 lg:gap-x-16">
+      <div class="lg:col-span-7">
+        <span class="grid size-16 place-items-center rounded-sm bg-forest text-lime" data-reveal>
+          <Icon size={28} stroke-width={1.35} aria-hidden="true" />
+        </span>
+        <h2 id="overview-title" class="display-section mt-9 text-forest" data-split>Overview</h2>
+        <div class="mt-8 max-w-2xl space-y-5" data-reveal>
+          {overview.map((paragraph) => <p class="lead text-charcoal/78">{paragraph}</p>)}
+        </div>
+
+        <div class="media mt-12 aspect-[3/2] rounded-sm" data-clip>
+          <Picture
+            src={image}
+            formats={['avif']}
+            fallbackFormat="webp"
+            quality={62}
+            widths={[640, 960, 1440, 1920]}
+            sizes="(min-width: 1024px) 55vw, 92vw"
+            alt={`${alt}, detail`}
+          />
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 lg:col-start-9">
+        <div class="space-y-6 lg:sticky lg:top-28">
+          <div class="rounded-sm bg-white p-8" data-reveal>
+            <h3 class="font-display text-lg font-bold text-forest">Typical applications</h3>
+            <ul class="mt-4 divide-y divide-forest/12">
+              {
+                applications.map((item) => (
+                  <li class="flex items-center gap-3 py-3.5 text-[0.9375rem]">
+                    <Check size={16} stroke-width={1.75} class="shrink-0 text-moss" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="on-dark rounded-sm bg-forest p-8 text-ivory" data-reveal>
+            <h3 class="font-display text-lg font-bold">Specifications on enquiry</h3>
+            <p class="mt-2 text-sm text-ivory/75">We confirm these with you for each requirement:</p>
+            <ul class="mt-4 divide-y divide-ivory/15">
+              {
+                specificationTopics.map((item) => (
+                  <li class="flex items-center gap-3 py-3 text-sm">
+                    <Plus size={14} stroke-width={1.75} class="shrink-0 text-lime" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))
+              }
+            </ul>
+            <Button href={enquiry} variant="lime" class="mt-7 w-full">Enquire now</Button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-space bg-white" aria-labelledby="related-title">
+    <div class="shell">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <h2 id="related-title" class="display-section text-forest" data-split>More to explore</h2>
+        <ArrowLink href="/products/" class="text-forest">All products</ArrowLink>
+      </div>
+      <ul class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        {
+          related.map((item) => (
+            <li class="last:md:hidden last:lg:block">
+              <ProductCard product={item} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

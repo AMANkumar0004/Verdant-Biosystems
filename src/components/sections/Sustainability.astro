@@ -1,0 +1,167 @@
+---
+import { Picture } from 'astro:assets';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Stats from './Stats.astro';
+import { pillars, resourceLoop } from '../../data/sustainability';
+import field from '../../assets/images/straw-bales.jpg';
+
+interface Props {
+  showLink?: boolean;
+}
+
+const { showLink = true } = Astro.props;
+---
+
+<section id="sustainability" class="on-dark overflow-hidden bg-forest text-ivory" aria-labelledby="sustainability-title">
+  <div class="relative h-[62svh] min-h-96 md:h-[80svh]" data-expand>
+    <div class="media absolute inset-0 !bg-forest-deep" data-expand-frame>
+      <div class="parallax-layer" data-parallax>
+        <Picture
+          src={field}
+          formats={['avif']}
+          fallbackFormat="webp"
+          quality={62}
+          widths={[720, 1080, 1440, 1920, 2560]}
+          sizes="(max-aspect-ratio: 1/1) 150vh, 100vw"
+          alt="Round straw bales resting on a harvested field in low evening light"
+          pictureAttributes={{ class: 'contents' }}
+        />
+      </div>
+      <div class="absolute inset-0 bg-linear-to-t from-forest-deep/80 to-transparent to-55%"></div>
+    </div>
+    <div class="shell relative flex h-full items-end pb-10 md:pb-16">
+      <p class="max-w-3xl font-display text-2xl leading-snug font-semibold tracking-tight md:text-4xl" data-split>
+        What remains after harvest can be the beginning of something useful.
+      </p>
+    </div>
+  </div>
+
+  <div class="section-space">
+    <div class="shell">
+      <SectionHeading
+        id="sustainability-title"
+        tone="dark"
+        eyebrow="Sustainability"
+        title="Building a more resourceful future."
+        intro="Biomass is renewable, but renewability alone is not enough. Value comes from how a resource is sourced, how efficiently it is processed and what happens to what is left over."
+      />
+
+      <ul class="mt-16 grid border-t border-ivory/15 md:mt-24 md:grid-cols-2 xl:grid-cols-4" data-reveal-group>
+        {
+          pillars.map(({ icon: Icon, title, text }) => (
+            <li
+              class="group border-b border-ivory/15 py-9 md:px-8 md:odd:pl-0 md:even:border-l xl:border-l xl:border-b-0 xl:first:border-l-0 xl:odd:pl-8 xl:first:pl-0"
+              data-reveal
+            >
+              <span class="grid size-14 place-items-center rounded-full border border-lime/40 text-lime transition-colors duration-500 group-hover:bg-lime group-hover:text-forest">
+                <Icon size={23} stroke-width={1.35} aria-hidden="true" />
+              </span>
+              <h3 class="mt-8 font-display text-xl font-bold tracking-tight">{title}</h3>
+              <p class="mt-3 text-[0.9375rem] text-ivory/75">{text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-20 grid items-center gap-14 md:mt-28 lg:grid-cols-12">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="eyebrow text-lime">The resource loop</p>
+          <h3 class="mt-6 font-display text-3xl leading-tight font-bold tracking-tight md:text-4xl">
+            Keep material working for longer.
+          </h3>
+          <p class="mt-5 max-w-md text-ivory/75">
+            We think in cycles rather than straight lines. Every stage is an opportunity to protect value, whether that
+            means better storage, recovered heat or a productive use for fines and offcuts.
+          </p>
+          <p class="mt-4 max-w-md text-sm text-ivory/60">
+            Environmental performance figures will be published only once they have been measured and verified.
+          </p>
+          {
+            showLink && (
+              <div class="mt-9">
+                <Button href="/sustainability/" variant="lime">
+                  Our sustainability approach
+                </Button>
+              </div>
+            )
+          }
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="loop relative mx-auto w-full max-w-[40rem] md:aspect-square">
+            <svg viewBox="0 0 400 400" class="absolute inset-[13%] hidden size-[74%] md:block" aria-hidden="true">
+              <circle cx="200" cy="200" r="190" fill="none" stroke="#b8d89c" stroke-opacity="0.22" stroke-width="1"></circle>
+              <g data-loop-ring style="transform-origin: 200px 200px">
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="166"
+                  fill="none"
+                  stroke="#b8d89c"
+                  stroke-opacity="0.55"
+                  stroke-width="1"
+                  stroke-dasharray="2 9"></circle>
+                <path d="M200 10a190 190 0 0 1 134 56" fill="none" stroke="#b8d89c" stroke-width="2.5" stroke-linecap="round"
+                ></path>
+                <path d="M200 390a190 190 0 0 1-134-56" fill="none" stroke="#b8d89c" stroke-width="2.5" stroke-linecap="round"
+                ></path>
+              </g>
+              <g fill="none" stroke="#b8d89c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M200 244c-34-14-50-48-45-90 36 10 53 44 45 90Z"></path>
+                <path d="M202 244c-6-45 12-86 51-106 8 48-11 89-51 106Z"></path>
+                <path d="M202 266v-24"></path>
+              </g>
+            </svg>
+            <ol class="grid gap-px md:block" data-reveal-group>
+              {
+                resourceLoop.map(({ title, text }, index) => (
+                  <li class={`loop-node loop-node-${index + 1}`} data-reveal>
+                    <div class="flex items-center gap-4 border-b border-ivory/15 py-4 md:flex-col md:gap-0 md:rounded-sm md:border md:border-lime/30 md:bg-forest-deep md:px-4 md:py-4 md:text-center">
+                      <span class="text-xs font-semibold tracking-widest text-lime">0{index + 1}</span>
+                      <div>
+                        <p class="font-display text-base font-bold md:mt-1.5">{title}</p>
+                        <p class="mt-0.5 text-xs text-ivory/70">{text}</p>
+                      </div>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <Stats />
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 48rem) {
+    .loop-node {
+      position: absolute;
+      width: 12.5rem;
+    }
+
+    .loop-node-1 {
+      top: 3%;
+      left: calc(50% - 6.25rem);
+    }
+
+    .loop-node-2 {
+      top: calc(50% - 3.25rem);
+      right: 0;
+    }
+
+    .loop-node-3 {
+      bottom: 3%;
+      left: calc(50% - 6.25rem);
+    }
+
+    .loop-node-4 {
+      top: calc(50% - 3.25rem);
+      left: 0;
+    }
+  }
+</style>

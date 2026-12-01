@@ -1,0 +1,27 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+
+interface Props {
+  href?: string;
+  variant?: 'lime' | 'forest' | 'ghost-light' | 'ghost-dark';
+  type?: 'button' | 'submit';
+  disabled?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'forest', type = 'button', disabled, class: className } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={['btn', `btn-${variant}`, className]}
+  href={href}
+  type={href ? undefined : type}
+  disabled={href ? undefined : disabled}
+>
+  <span data-label><slot /></span>
+  <span class="btn-chip" aria-hidden="true">
+    <ArrowUpRight size={17} stroke-width={1.75} />
+    <ArrowUpRight size={17} stroke-width={1.75} />
+  </span>
+</Tag>

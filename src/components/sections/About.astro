@@ -1,0 +1,99 @@
+---
+import { Picture } from 'astro:assets';
+import ArrowLink from '../ui/ArrowLink.astro';
+import plant from '../../assets/images/plant-daylight.jpg';
+import material from '../../assets/images/woody-feedstock.jpg';
+
+interface Props {
+  /** Hide the discovery link when already on the About page. */
+  showLink?: boolean;
+}
+
+const { showLink = true } = Astro.props;
+
+const principles = [
+  { title: 'Resource', text: 'Start with biomass that has more to give.' },
+  { title: 'Engineering', text: 'Apply controlled, well-designed processes.' },
+  { title: 'Material', text: 'Deliver products industry can build upon.' },
+];
+---
+
+<section id="about" class="section-space bg-ivory" aria-labelledby="about-title">
+  <div class="shell">
+    <p class="eyebrow mb-8 text-moss" data-reveal>Who we are</p>
+    <h2 id="about-title" class="display-section max-w-[25ch] text-forest lg:ml-[8.333%]" data-split>
+      Turning nature's resources into tomorrow's possibilities.
+    </h2>
+
+    <div class="mt-14 grid gap-y-14 md:mt-20 lg:grid-cols-12 lg:gap-x-12">
+      <figure class="lg:col-span-7">
+        <div class="media aspect-[4/5] rounded-sm sm:aspect-[5/4] lg:aspect-[6/5]" data-clip>
+          <div class="parallax-layer" data-parallax>
+            <Picture
+              src={plant}
+              formats={['avif']}
+              fallbackFormat="webp"
+              quality={62}
+              widths={[640, 960, 1280, 1760, 2200]}
+              sizes="(min-width: 1024px) 56vw, 92vw"
+              alt="Industrial biomass power plant with steel process towers rising behind stacked timber"
+              pictureAttributes={{ class: 'contents' }}
+            />
+          </div>
+        </div>
+        <figcaption class="mt-4 flex justify-between gap-4 text-xs text-charcoal/65">
+          <span>Biomass processing at industrial scale</span>
+          <span>Representative imagery</span>
+        </figcaption>
+      </figure>
+
+      <div class="flex flex-col justify-between gap-12 lg:col-span-5 lg:pt-16">
+        <div class="max-w-xl space-y-5" data-reveal>
+          <p class="lead font-medium text-forest">
+            Fields and forests leave behind a great deal of material. Verdant Biosystems exists to give it a second,
+            more valuable life.
+          </p>
+          <p class="text-charcoal/75">
+            Our mission is to transform biomass resources into manufactured products that industry can depend on. That
+            means treating residues as engineered raw material: understanding where it comes from, preparing it with
+            care and processing it with discipline.
+          </p>
+          <p class="text-charcoal/75">
+            We bring together materials knowledge, manufacturing capability and environmental responsibility, because
+            a product is only as sound as the system that makes it.
+          </p>
+          {showLink && <ArrowLink href="/about/" class="mt-3 text-forest">Discover our company</ArrowLink>}
+        </div>
+
+        <div class="media ml-auto aspect-[16/11] w-3/4 rounded-sm lg:w-4/5" data-clip>
+          <div class="parallax-layer" data-parallax>
+            <Picture
+              src={material}
+              formats={['avif']}
+              fallbackFormat="webp"
+              quality={62}
+              widths={[480, 720, 960, 1280]}
+              sizes="(min-width: 1024px) 32vw, 70vw"
+              alt="Close view of a stockpile of chipped woody biomass"
+              pictureAttributes={{ class: 'contents' }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="mt-16 grid border-t border-forest/15 md:mt-24 md:grid-cols-3" data-reveal-group>
+      {
+        principles.map(({ title, text }, index) => (
+          <li class="flex gap-6 border-b border-forest/15 py-7 md:border-b-0 md:pr-10" data-reveal>
+            <span class="pt-1 text-xs font-semibold tracking-widest text-moss">0{index + 1}</span>
+            <div>
+              <h3 class="display-card text-forest">{title}</h3>
+              <p class="mt-2 max-w-xs text-charcoal/70">{text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

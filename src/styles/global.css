@@ -1,0 +1,483 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+/* ------------------------------------------------------------------ Tokens */
+@theme {
+  --color-forest: #102b21;
+  --color-forest-deep: #0a1d16;
+  --color-charcoal: #17201b;
+  --color-ivory: #f6f5ef;
+  --color-lime: #b8d89c;
+  --color-sage: #dce7d7;
+  --color-moss: #3f6349;
+  --color-white: #ffffff;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+}
+
+/* -------------------------------------------------------------------- Base */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Clears the fixed header for anchor links (read by Lenis and the browser). */
+    scroll-padding-top: 4.5rem;
+    background: var(--color-forest-deep);
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-lime);
+  }
+}
+
+/* ------------------------------------------------------------------ Layout */
+@utility shell {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+@utility section-space {
+  padding-block: clamp(5rem, 10vw, 10rem);
+}
+
+/* -------------------------------------------------------------- Components */
+@layer components {
+  /* Type scale */
+  .display-hero {
+    font-size: clamp(2.5rem, 1rem + 6vw, 6.75rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+
+  @media (width < 40rem) {
+    .display-hero {
+      font-size: clamp(2.5rem, 12.2vw, 3.5rem);
+    }
+  }
+
+  .display-page {
+    font-size: clamp(2.25rem, 1.1rem + 4.4vw, 5.25rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.032em;
+    text-transform: uppercase;
+  }
+
+  .display-section {
+    font-size: clamp(2.25rem, 1.15rem + 3.6vw, 4.5rem);
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .display-card {
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.018em;
+  }
+
+  .lead {
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+    line-height: 1.65;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    flex: none;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* Buttons */
+  .btn {
+    --btn-bg: var(--color-forest);
+    --btn-fg: var(--color-ivory);
+    --btn-chip: var(--color-lime);
+    --btn-chip-fg: var(--color-forest);
+    position: relative;
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: var(--btn-bg);
+    padding: 0.375rem 0.375rem 0.375rem 1.375rem;
+    color: var(--btn-fg);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.45s var(--ease-premium),
+      border-color 0.45s var(--ease-premium),
+      color 0.45s var(--ease-premium);
+  }
+
+  .btn-chip {
+    position: relative;
+    display: grid;
+    width: 2.625rem;
+    height: 2.625rem;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--btn-chip);
+    color: var(--btn-chip-fg);
+  }
+
+  .btn-chip > svg {
+    grid-area: 1 / 1;
+    transition: transform 0.55s var(--ease-premium);
+  }
+
+  .btn-chip > svg:last-child {
+    transform: translate(-160%, 160%);
+  }
+
+  .btn:hover .btn-chip > svg:first-child {
+    transform: translate(160%, -160%);
+  }
+
+  .btn:hover .btn-chip > svg:last-child {
+    transform: translate(0, 0);
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .btn-lime {
+    --btn-bg: var(--color-lime);
+    --btn-fg: var(--color-forest);
+    --btn-chip: var(--color-forest);
+    --btn-chip-fg: var(--color-lime);
+  }
+
+  .btn-lime:hover {
+    --btn-bg: var(--color-white);
+  }
+
+  .btn-forest:hover {
+    --btn-bg: var(--color-charcoal);
+  }
+
+  .btn-ghost-light {
+    --btn-bg: rgb(246 245 239 / 0.06);
+    --btn-fg: var(--color-ivory);
+    --btn-chip: rgb(246 245 239 / 0.14);
+    --btn-chip-fg: var(--color-ivory);
+    border-color: rgb(246 245 239 / 0.34);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-ghost-light:hover {
+    --btn-bg: rgb(246 245 239 / 0.16);
+    border-color: rgb(246 245 239 / 0.7);
+  }
+
+  .btn-ghost-dark {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-forest);
+    --btn-chip: var(--color-sage);
+    --btn-chip-fg: var(--color-forest);
+    border-color: rgb(16 43 33 / 0.25);
+  }
+
+  .btn-ghost-dark:hover {
+    border-color: var(--color-forest);
+  }
+
+  /* Text link with sliding underline and arrow */
+  .arrow-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .arrow-link > span:first-child {
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+    padding-bottom: 0.375rem;
+    transition: background-size 0.5s var(--ease-premium);
+  }
+
+  .arrow-link:hover > span:first-child {
+    background-size: 40% 1px;
+  }
+
+  .arrow-link > svg {
+    transition: transform 0.5s var(--ease-premium);
+  }
+
+  .arrow-link:hover > svg {
+    transform: translate(4px, -4px);
+  }
+
+  /* Media frame: fills its box, crops without stretching */
+  .media {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-sage);
+  }
+
+  .media picture {
+    display: contents;
+  }
+
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Parallax layer is taller than its frame so movement never exposes edges */
+  .parallax-layer {
+    position: absolute;
+    inset: -8% 0;
+  }
+
+  /* Forms */
+  .field-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(23 32 27 / 0.78);
+  }
+
+  .field-control {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border: 0;
+    border-bottom: 1px solid rgb(23 32 27 / 0.45);
+    border-radius: 0;
+    background: transparent;
+    padding: 0.625rem 0;
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .field-control::placeholder {
+    color: rgb(23 32 27 / 0.6);
+  }
+
+  .field-control:hover {
+    border-bottom-color: var(--color-charcoal);
+  }
+
+  .field-control:focus {
+    border-bottom-color: var(--color-forest);
+    box-shadow: 0 2px 0 var(--color-forest);
+    outline: none;
+  }
+
+  .field-control:focus-visible {
+    outline: none;
+  }
+
+  .field-control[aria-invalid='true'] {
+    border-bottom-color: #a4321c;
+  }
+
+  select.field-control {
+    appearance: none;
+    padding-right: 2rem;
+    cursor: pointer;
+  }
+
+  textarea.field-control {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .field-error {
+    display: block;
+    margin-top: 0.375rem;
+    color: #93290f;
+    font-size: 0.8125rem;
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  .form-status {
+    border-left: 3px solid var(--color-moss);
+    background: var(--color-sage);
+    padding: 1rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .form-status[data-tone='warning'] {
+    border-color: #8a5a00;
+    background: #fbf0d4;
+  }
+
+  .form-status[data-tone='error'] {
+    border-color: #93290f;
+    background: #f8e1da;
+  }
+
+  /* Legal / long-form text */
+  .prose-legal h2 {
+    margin-top: 3rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-legal p,
+  .prose-legal ul {
+    margin-bottom: 1rem;
+    color: rgb(23 32 27 / 0.82);
+  }
+
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .prose-legal a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------ Motion */
+/*
+ * Hidden "from" states apply only when <html> has .motion, which is added by an
+ * inline script when the visitor allows motion. If the animation bundle fails to
+ * load, a failsafe timer removes the class and everything appears.
+ */
+html.motion [data-reveal],
+html.motion [data-hero-fade] {
+  opacity: 0;
+}
+
+html.motion [data-split] {
+  visibility: hidden;
+}
+
+html.motion [data-clip] {
+  clip-path: inset(100% 0 0 0);
+}
+
+html.motion [data-hero-line] > span {
+  transform: translateY(112%);
+}
+
+/* Keeps descenders and punctuation from being cut by line masks */
+.split-line-mask {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media print {
+  html.motion [data-reveal],
+  html.motion [data-hero-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.motion [data-split] {
+    visibility: visible !important;
+  }
+
+  html.motion [data-clip] {
+    clip-path: none !important;
+  }
+
+  html.motion [data-hero-line] > span {
+    transform: none !important;
+  }
+}

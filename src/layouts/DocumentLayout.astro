@@ -1,0 +1,27 @@
+---
+/** Simple text pages (privacy, credits) with a dark masthead behind the header. */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="on-dark bg-forest pt-40 pb-14 text-ivory md:pt-48 md:pb-20">
+    <div class="shell">
+      <h1 class="display-page">{title}</h1>
+      <p class="lead mt-5 max-w-2xl text-ivory/80">{description}</p>
+    </div>
+  </section>
+  <section class="bg-ivory py-16 md:py-24">
+    <div class="shell">
+      <div class="prose-legal max-w-3xl">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

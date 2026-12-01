@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import DocumentLayout from '../layouts/DocumentLayout.astro';
+import credits from '../data/image-credits.json';
+import { site } from '../config/site';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/images/*.jpg', { eager: true });
+const items = credits.map((credit) => ({ ...credit, image: files[`../assets/images/${credit.file}`]?.default }));
+---
+
+<DocumentLayout title="Image Credits" description="Photographers and licences for the photography on this website.">
+  <p>{site.imageryNote}</p>
+  <p>
+    All photographs come from Wikimedia Commons under the licences listed. They have been resized, recompressed and, on
+    some layouts, cropped or colour-graded. The pellet mill and hero images are also supplied as tighter crops. Adapted
+    versions of Creative Commons ShareAlike images remain available under the same licence.
+  </p>
+  <ul class="!list-none !pl-0">
+    {
+      items.map(({ image, title, author, license, licenseUrl, source }) => (
+        <li class="flex gap-5 border-t border-forest/15 py-5">
+          {image && <Image src={image} alt="" width={96} height={72} fit="cover" class="h-18 w-24 shrink-0 rounded-sm object-cover" />}
+          <div class="min-w-0 text-sm break-words">
+            <a href={source} target="_blank" rel="noopener noreferrer" class="inline-block py-1 font-semibold">
+              {title}
+            </a>
+            <p class="!mb-0 leading-7">
+              {author} ·{' '}
+              {licenseUrl ? (
+                <a href={licenseUrl} target="_blank" rel="noopener noreferrer license">
+                  {license}
+                </a>
+              ) : (
+                license
+              )}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</DocumentLayout>

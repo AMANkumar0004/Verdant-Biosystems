@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import hero from '../assets/images/silo-facility.jpg';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Verdant Biosystems about products, biomass supply, partnerships or careers."
+>
+  <PageHero
+    current="Contact"
+    eyebrow="Get in touch"
+    title="Start a conversation."
+    intro="Product enquiries, feedstock supply, partnerships or media: tell us what you need and how to reach you."
+    image={hero}
+    alt="Grey industrial storage silos with a row of delivery vehicles in front"
+    position="center 40%"
+  />
+  <ContactSection />
+</BaseLayout>

@@ -1,0 +1,69 @@
+---
+import { Boxes, Droplets, Gauge, Microscope, Scissors, Thermometer } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Process from '../components/sections/Process.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+import hero from '../assets/images/bagasse-loading.jpg';
+
+const disciplines = [
+  { icon: Scissors, title: 'Size reduction', text: 'Chipping, grinding and screening to bring material to the right geometry.' },
+  { icon: Droplets, title: 'Moisture management', text: 'Storage and drying practices that keep processing stable.' },
+  { icon: Boxes, title: 'Densification & forming', text: 'Pressing, pelletizing and moulding to create useful shapes.' },
+  { icon: Thermometer, title: 'Thermal processing', text: 'Controlled heat for conditioning and conversion.' },
+  { icon: Gauge, title: 'Process control', text: 'Monitoring key settings so operators can act early.' },
+  { icon: Microscope, title: 'Quality assurance', text: 'Sampling and checks linked to agreed requirements.' },
+];
+---
+
+<BaseLayout
+  title="Manufacturing & Technology"
+  description="How Verdant Biosystems approaches biomass manufacturing: intake, preparation, production lines, quality control and finished products."
+>
+  <PageHero
+    current="Manufacturing"
+    eyebrow="Manufacturing & technology"
+    title="Built for consistency."
+    intro="Biomass is naturally variable. Our work is to design and operate processes that make the output predictable."
+    image={hero}
+    alt="Loader working beneath a conveyor that is discharging plant fibre onto a stockpile"
+  />
+  <Process showLink={false} />
+
+  <section class="section-space bg-white" aria-labelledby="disciplines-title">
+    <div class="shell">
+      <SectionHeading
+        id="disciplines-title"
+        eyebrow="Process disciplines"
+        title="The capabilities that connect."
+        intro="Each discipline supports the next. Weakness in one shows up downstream, so they are managed as a single system."
+      />
+      <ul class="mt-16 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+        {
+          disciplines.map(({ icon: Icon, title, text }) => (
+            <li class="group flex gap-6 border-t border-forest/18 py-9" data-reveal>
+              <span class="grid size-14 shrink-0 place-items-center rounded-sm bg-sage text-forest transition-colors duration-500 group-hover:bg-forest group-hover:text-lime">
+                <Icon size={23} stroke-width={1.4} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 class="font-display text-xl font-bold text-forest">{title}</h3>
+                <p class="mt-2 text-[0.9375rem] text-charcoal/72">{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Gallery />
+
+  <CtaBand
+    title="Discuss your process."
+    text="Whether you supply biomass or use bio-based materials, we would like to understand your operation."
+    primary={{ label: 'Contact us', href: '/contact/' }}
+    secondary={{ label: 'View products', href: '/products/' }}
+  />
+</BaseLayout>

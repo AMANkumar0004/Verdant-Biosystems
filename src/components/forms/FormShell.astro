@@ -1,0 +1,68 @@
+---
+/**
+ * Shared form wrapper: integration notice, honeypot, status region and submit.
+ * Nothing is ever reported as sent unless a real endpoint returns success.
+ */
+import { Info } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  id: string;
+  endpoint: string;
+  submitLabel: string;
+  successMessage: string;
+  /** Environment variable that connects this form. */
+  envName: string;
+  multipart?: boolean;
+}
+
+const { id, endpoint, submitLabel, successMessage, envName, multipart = false } = Astro.props;
+---
+
+<form
+  id={id}
+  class="grid gap-x-8 gap-y-7 sm:grid-cols-2"
+  method="post"
+  action={endpoint || undefined}
+  enctype={multipart ? 'multipart/form-data' : undefined}
+  data-enquiry-form
+  data-endpoint={endpoint}
+  data-success={successMessage}
+>
+  {
+    !endpoint && (
+      <div class="flex gap-4 rounded-sm border border-[#8a5a00]/35 bg-[#fbf0d4] p-4 text-sm sm:col-span-2" role="note">
+        <Info size={20} stroke-width={1.5} class="mt-0.5 shrink-0" aria-hidden="true" />
+        <p>
+          <strong class="font-semibold">Online submission is not connected yet.</strong> This form needs a backend or
+          form service before it can send anything. You can try it out, but nothing will be delivered.
+          <span class="mt-1 block text-xs text-charcoal/70">
+            Site owner: set <code class="font-semibold">{envName}</code> and rebuild.
+          </span>
+        </p>
+      </div>
+    )
+  }
+
+  <p class="text-xs text-charcoal/65 sm:col-span-2">Fields marked * are required.</p>
+
+  <slot />
+
+  <!-- Honeypot: hidden from people, attractive to simple bots -->
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label for={`${id}-website`}>Leave this field empty</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="sm:col-span-2">
+    <div class="form-status mb-6" role="status" tabindex="-1" data-form-status></div>
+    <Button type="submit" variant="forest" class="w-full sm:w-auto" disabled={!endpoint}>
+      {submitLabel}
+    </Button>
+    <noscript>
+      <p class="mt-4 text-sm">
+        {endpoint ? 'Your browser will submit this form directly.' : 'This form cannot be submitted yet.'}
+      </p>
+    </noscript>
+  </div>
+</form>

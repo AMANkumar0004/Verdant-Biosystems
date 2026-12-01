@@ -1,0 +1,92 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { Expand } from '@lucide/astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Lightbox from './Lightbox.astro';
+import { gallery } from '../../data/gallery';
+import { site } from '../../config/site';
+
+const items = await Promise.all(
+  gallery.map(async (item) => ({
+    ...item,
+    full: await getImage({ src: item.image, format: 'webp', width: Math.min(2200, item.image.width), quality: 78 }),
+  })),
+);
+
+// Editorial rhythm on large screens: [large | two small], [three equal], [two wide].
+// Phones: items 1 and 6 span the row, the rest pair up, so no tile is orphaned.
+const small = { cell: 'lg:col-span-4', ratio: 'aspect-[4/3]', large: false };
+const wide = { cell: 'lg:col-span-6', ratio: 'aspect-[4/3] lg:aspect-[16/9]', large: false };
+const layout = [
+  { cell: 'col-span-2 lg:col-span-8 lg:row-span-2', ratio: 'aspect-[4/3] lg:aspect-auto lg:h-full', large: true },
+  small,
+  small,
+  small,
+  small,
+  { cell: 'col-span-2 lg:col-span-4', ratio: 'aspect-[4/3]', large: false },
+  wide,
+  wide,
+];
+---
+
+<section id="facility" class="section-space bg-ivory" aria-labelledby="gallery-title">
+  <div class="shell">
+    <SectionHeading
+      id="gallery-title"
+      eyebrow="Facility & operations"
+      title="Inside the world of biomass."
+      intro="From open feedstock yards to enclosed storage and finishing floors, this is the landscape our industry works in."
+    />
+
+    <ul class="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-5 lg:grid-cols-12" data-reveal-group>
+      {
+        items.map(({ image, title, caption, alt, full }, index) => {
+          const { cell, ratio, large } = layout[index % layout.length]!;
+          return (
+            <li class={cell} data-reveal>
+              <a
+                href={full.src}
+                class={`media group block rounded-sm ${ratio}`}
+                data-lightbox
+                data-title={title}
+                data-caption={caption}
+                data-alt={alt}
+                data-width={full.attributes.width}
+                data-height={full.attributes.height}
+              >
+                <span class="absolute inset-0 block transition-transform duration-[1400ms] ease-premium group-hover:scale-[1.06]">
+                  <Picture
+                    src={image}
+                    formats={['avif']}
+                    fallbackFormat="webp"
+                    quality={62}
+                    widths={[360, 640, 960, 1440]}
+                    sizes={large ? '(min-width: 1024px) 62vw, 92vw' : '(min-width: 1024px) 31vw, 46vw'}
+                    alt={alt}
+                  />
+                </span>
+                <span class="absolute inset-0 bg-linear-to-t from-forest-deep/85 via-forest-deep/10 to-transparent opacity-80 transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100" />
+                <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3.5 text-ivory transition-[opacity,transform] duration-500 ease-premium md:translate-y-3 md:p-6 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
+                  <span>
+                    <span class="block font-display text-sm font-bold md:text-lg">{title}</span>
+                    <span class="mt-1 hidden text-sm text-ivory/80 md:block">{caption}</span>
+                  </span>
+                  <span class="hidden size-10 shrink-0 place-items-center rounded-full bg-lime text-forest sm:grid">
+                    <Expand size={16} stroke-width={1.75} aria-hidden="true" />
+                  </span>
+                </span>
+                <span class="sr-only">Enlarge image: {title}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <p class="mt-6 text-xs text-charcoal/65">
+      {site.imageryNote}
+      <a href="/credits/" class="underline underline-offset-4">Image credits</a>.
+    </p>
+  </div>
+  <Lightbox />
+</section>

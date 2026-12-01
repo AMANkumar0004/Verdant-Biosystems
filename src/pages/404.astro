@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you requested could not be found." noindex>
+  <section class="on-dark flex min-h-svh items-center bg-forest py-32 text-ivory">
+    <div class="shell">
+      <p class="eyebrow text-lime">Error 404</p>
+      <h1 class="display-page mt-8 max-w-[16ch]">This path has gone to seed.</h1>
+      <p class="lead mt-6 max-w-lg text-ivory/80">The page you were looking for has moved or never existed.</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <Button href="/" variant="lime">Back to home</Button>
+        <Button href="/contact/" variant="ghost-light">Contact us</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
