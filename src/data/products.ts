@@ -2,7 +2,7 @@
  * Product categories.
  *
  * These are INDICATIVE biomass product families. Edit, add or remove entries to
- * match what Verdant Biosystems actually manufactures: the grid, the product
+ * match what NS Energy Industries actually manufactures: the grid, the product
  * detail pages, the footer and the sitemap all update from this file.
  */
 import type { ImageMetadata } from 'astro';

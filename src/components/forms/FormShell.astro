@@ -14,9 +14,13 @@ interface Props {
   /** Environment variable that connects this form. */
   envName: string;
   multipart?: boolean;
+  /** Extra hidden inputs the receiving service needs (e.g. an access key). */
+  hidden?: Record<string, string>;
+  /** Adds the `botcheck` honeypot used by Web3Forms. */
+  botcheck?: boolean;
 }
 
-const { id, endpoint, submitLabel, successMessage, envName, multipart = false } = Astro.props;
+const { id, endpoint, submitLabel, successMessage, envName, multipart = false, hidden = {}, botcheck = false } = Astro.props;
 ---
 
 <form
@@ -48,10 +52,13 @@ const { id, endpoint, submitLabel, successMessage, envName, multipart = false } 
 
   <slot />
 
+  {endpoint && Object.entries(hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+
   <!-- Honeypot: hidden from people, attractive to simple bots -->
   <div class="absolute -left-[9999px]" aria-hidden="true">
     <label for={`${id}-website`}>Leave this field empty</label>
     <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    {botcheck && <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />}
   </div>
 
   <div class="sm:col-span-2">

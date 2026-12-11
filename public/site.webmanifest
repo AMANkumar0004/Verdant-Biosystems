@@ -1,10 +1,13 @@
 {
-  "name": "Verdant Biosystems",
-  "short_name": "Verdant",
-  "description": "Engineering a Sustainable Tomorrow.",
+  "name": "NS Energy Industries",
+  "short_name": "NS Energy",
+  "description": "Biomass for a Greener Tomorrow.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f6f5ef",
   "theme_color": "#102b21",
-  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }

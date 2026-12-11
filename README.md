@@ -1,6 +1,6 @@
-# Verdant Biosystems
+# NS Energy Industries
 
-**Engineering a Sustainable Tomorrow.** Corporate website built with Astro, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis and Lucide.
+**Biomass for a Greener Tomorrow.** Corporate website built with Astro, Tailwind CSS v4, GSAP (ScrollTrigger, SplitText), Lenis and Lucide.
 
 ## Run it
 
@@ -20,8 +20,9 @@ The first build takes a few minutes because every image size is generated. Later
 ## Before you publish
 
 - [ ] **Domain:** copy `.env.example` to `.env` and set `SITE_URL`. Until then, canonical links, social tags and the sitemap use `https://www.example.com`.
-- [ ] **Contact details:** fill in `src/config/site.ts` (address, email, phone, WhatsApp, map embed, social profiles). Empty values show a labelled placeholder with no link.
-- [ ] **Forms:** set `PUBLIC_CONTACT_ENDPOINT` and `PUBLIC_CAREERS_ENDPOINT` (see below).
+- [ ] **Contact details:** address, email, phones and GSTIN are set in `src/config/site.ts`. Still empty: the WhatsApp number and social profiles, which show a labelled placeholder with no link until filled in.
+- [ ] **Contact form:** get a free Web3Forms access key and set `PUBLIC_WEB3FORMS_ACCESS_KEY` (see below).
+- [ ] **Careers form:** set `PUBLIC_CAREERS_ENDPOINT`, or leave it until a backend exists.
 - [ ] **Products:** edit `src/data/products.ts` to match what the company actually makes. The six categories are examples.
 - [ ] **Copy:** have someone who knows the operation confirm every statement about processes, disciplines, values, safety and sustainability reporting.
 - [ ] **Photography:** replace the representative images with the company's own (see below).
@@ -29,14 +30,23 @@ The first build takes a few minutes because every image size is generated. Later
 
 ## Forms
 
-Each endpoint receives a `POST` with `multipart/form-data` and should return a 2xx status on success. Cross-origin endpoints must allow your domain (CORS).
+### Contact form (Web3Forms)
 
-| Form | Fields |
+1. Go to [web3forms.com](https://web3forms.com), enter the inbox that should receive enquiries and copy the access key they email you.
+2. Put it in `.env` as `PUBLIC_WEB3FORMS_ACCESS_KEY`, and add the same variable to your host's build settings, because the key is baked in at build time.
+3. Rebuild. The "not connected" notice disappears and enquiries arrive by email, with the visitor's address as the reply-to.
+
+The access key is meant to be public. Restrict it to your domain in the Web3Forms dashboard so it cannot be reused elsewhere. Spam is limited by a hidden honeypot field.
+
+### Careers form
+
+Applications include a resume file, and Web3Forms only accepts file attachments on a paid plan. Either upgrade, or point `PUBLIC_CAREERS_ENDPOINT` at an endpoint that accepts a `POST` with `multipart/form-data` and returns 2xx on success (CORS must allow your domain).
+
+| Field | Notes |
 | --- | --- |
-| Contact | `name`, `company`, `email`, `phone`, `subject`, `message`, `website` |
-| Application | `name`, `email`, `phone`, `position`, `message`, `resume` (file), `consent`, `website` |
-
-`website` is a hidden spam trap and must be empty.
+| `name`, `email`, `phone`, `position`, `message`, `consent` | text |
+| `resume` | file: PDF, DOC or DOCX, up to 5 MB |
+| `website` | hidden spam trap; must be empty |
 
 Validation in the browser is a convenience only. The server must validate every field again, check the resume's real type and size, scan uploads, rate-limit requests and store personal data securely.
 
@@ -77,7 +87,7 @@ Also:
 - Update or remove entries in `src/data/image-credits.json`.
 - Once every image is your own, remove `imageryNote` and the "Representative imagery" caption, and delete the credits page and its link.
 
-Current photos come from Wikimedia Commons under public domain, CC0, CC BY and CC BY-SA licences, listed on `/credits/`. They do not show Verdant Biosystems sites or staff. Some show identifiable people and third-party equipment or vehicles, which is another reason to replace them before launch.
+Current photos come from Wikimedia Commons under public domain, CC0, CC BY and CC BY-SA licences, listed on `/credits/`. They do not show NS Energy Industries sites or staff. Some show identifiable people and third-party equipment or vehicles, which is another reason to replace them before launch.
 
 ## Motion and accessibility
 

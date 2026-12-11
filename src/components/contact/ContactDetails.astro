@@ -1,5 +1,5 @@
 ---
-import { Mail, MapPin, MessageCircle, Phone } from '@lucide/astro';
+import { FileText, Mail, MapPin, MessageCircle, Phone } from '@lucide/astro';
 import { site } from '../../config/site';
 
 interface Props {
@@ -8,38 +8,52 @@ interface Props {
 }
 
 const { tone = 'light', compact = false } = Astro.props;
-const { address, email, phone, whatsapp } = site.contact;
+const { address, email, phones, whatsapp, gstin } = site.contact;
 const dark = tone === 'dark';
 
-const items = [
-  { icon: MapPin, label: 'Company address', value: address, href: '', placeholder: 'Address to be added' },
+interface Entry {
+  text: string;
+  href?: string;
+}
+
+const items: { icon: typeof Mail; label: string; entries: Entry[]; placeholder: string; multiline?: boolean }[] = [
+  {
+    icon: MapPin,
+    label: 'Company address',
+    entries: address ? [{ text: address }] : [],
+    placeholder: 'Address to be added',
+    multiline: true,
+  },
   {
     icon: Mail,
     label: 'Business email',
-    value: email,
-    href: email && `mailto:${email}`,
+    entries: email ? [{ text: email, href: `mailto:${email}` }] : [],
     placeholder: 'Email address to be added',
   },
   {
     icon: Phone,
     label: 'Phone',
-    value: phone,
-    href: phone && `tel:${phone.replace(/[^+\d]/g, '')}`,
+    entries: phones.map((number) => ({ text: number, href: `tel:${number.replace(/[^+\d]/g, '')}` })),
     placeholder: 'Phone number to be added',
   },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: whatsapp && 'Message us on WhatsApp',
-    href: whatsapp && `https://wa.me/${whatsapp.replace(/\D/g, '')}`,
+    entries: whatsapp ? [{ text: 'Message us on WhatsApp', href: `https://wa.me/${whatsapp.replace(/\D/g, '')}` }] : [],
     placeholder: 'WhatsApp link to be added',
+  },
+  {
+    icon: FileText,
+    label: 'GSTIN',
+    entries: gstin ? [{ text: gstin }] : [],
+    placeholder: 'GSTIN to be added',
   },
 ];
 ---
 
 <ul class:list={[compact ? 'space-y-4' : dark ? 'divide-y divide-ivory/15' : 'divide-y divide-forest/15']}>
   {
-    items.map(({ icon: Icon, label, value, href, placeholder }) => (
+    items.map(({ icon: Icon, label, entries, placeholder, multiline }) => (
       <li class:list={['flex items-start gap-4', !compact && 'py-5']}>
         <span
           class:list={[
@@ -59,18 +73,20 @@ const items = [
           >
             {label}
           </p>
-          {value ? (
-            href ? (
-              <a
-                href={href}
-                class="break-words underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
-                target={href.startsWith('https') ? '_blank' : undefined}
-                rel={href.startsWith('https') ? 'noopener noreferrer' : undefined}
-              >
-                {value}
-              </a>
-            ) : (
-              <p class="whitespace-pre-line">{value}</p>
+          {entries.length > 0 ? (
+            entries.map(({ text, href }) =>
+              href ? (
+                <a
+                  href={href}
+                  class="block min-h-6 break-words underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current"
+                  target={href.startsWith('https') ? '_blank' : undefined}
+                  rel={href.startsWith('https') ? 'noopener noreferrer' : undefined}
+                >
+                  {text}
+                </a>
+              ) : (
+                <p class:list={[multiline && 'whitespace-pre-line']}>{text}</p>
+              ),
             )
           ) : (
             <p class:list={['italic', dark ? 'text-ivory/65' : 'text-charcoal/65', compact && 'text-sm']}>

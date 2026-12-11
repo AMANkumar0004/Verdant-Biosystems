@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
 import { site } from '../../config/site';
 
 interface Props {
@@ -6,25 +8,23 @@ interface Props {
 }
 
 const { class: className = '' } = Astro.props;
-const [first, second] = site.name.split(' ');
+const words = site.name.split(' ');
+const second = words.pop();
+const first = words.join(' ');
 ---
 
 <a href="/" class:list={['group inline-flex min-h-11 items-center gap-3', className]} aria-label={`${site.name}, home`}>
-  <svg viewBox="0 0 40 40" class="size-10 shrink-0" aria-hidden="true">
-    <!-- Two leaves meeting at the root to form a "V" -->
-    <path
-      class="origin-[50%_100%] transition-transform duration-700 ease-premium group-hover:-rotate-6"
-      d="M19.4 37C8.6 32.2 2.6 21.4 3.6 7.4 14.8 10.6 21.6 21 19.4 37Z"
-      fill="currentColor"></path>
-    <path
-      class="origin-[50%_100%] transition-transform duration-700 ease-premium group-hover:rotate-6"
-      d="M20.8 37C19 22.8 24.6 9.4 37 3c2.6 15-3.4 28.4-16.2 34Z"
-      fill="#b8d89c"></path>
-    <path d="M20.6 36.4C22.2 27 26 18.4 31.8 11.6" fill="none" stroke="#102b21" stroke-width="1.2" stroke-linecap="round"
-    ></path>
-  </svg>
-  <span class="flex flex-col font-display leading-none" aria-hidden="true">
-    <span class="text-[1.0625rem] font-extrabold tracking-[0.2em] uppercase">{first}</span>
+  <Image
+    src={logo}
+    alt=""
+    width={56}
+    height={56}
+    densities={[1, 2, 3]}
+    loading="eager"
+    class="size-12 shrink-0 transition-transform duration-700 ease-premium group-hover:scale-105 md:size-14"
+  />
+  <span class="flex flex-col font-display leading-none whitespace-nowrap" aria-hidden="true">
+    <span class="text-[1.0625rem] font-extrabold tracking-[0.12em] uppercase">{first}</span>
     <span class="mt-1.5 text-[0.5625rem] font-semibold tracking-[0.46em] uppercase opacity-80">{second}</span>
   </span>
 </a>

@@ -39,7 +39,9 @@ function setupForm(form: HTMLFormElement) {
   const status = form.querySelector<HTMLElement>('[data-form-status]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const controls = Array.from(
-    form.querySelectorAll<Control>('input:not([name="website"]), textarea, select'),
+    form.querySelectorAll<Control>(
+      'input:not([name="website"]):not([name="botcheck"]):not([type="hidden"]), textarea, select',
+    ),
   );
 
   form.noValidate = true;
@@ -131,7 +133,11 @@ function setupForm(form: HTMLFormElement) {
         headers: { Accept: 'application/json' },
         signal: AbortSignal.timeout(30000),
       });
-      if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+      // Form services such as Web3Forms report failures as { success: false, message }.
+      const result: { success?: boolean; message?: string } | null = await response.json().catch(() => null);
+      if (!response.ok || result?.success === false) {
+        throw new Error(result?.message ?? `Request failed with status ${response.status}`);
+      }
       form.reset();
       report(form.dataset.success ?? 'Sent.', 'info');
     } catch {

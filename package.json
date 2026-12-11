@@ -1,9 +1,9 @@
 {
-  "name": "verdant-biosystems",
+  "name": "ns-energy-industries",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Corporate website for Verdant Biosystems — Engineering a Sustainable Tomorrow.",
+  "description": "Corporate website for NS Energy Industries — Biomass for a Greener Tomorrow.",
   "engines": {
     "node": ">=22.23.4"
   },

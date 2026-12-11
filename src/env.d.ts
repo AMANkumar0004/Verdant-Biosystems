@@ -1,5 +1,5 @@
 interface ImportMetaEnv {
-  readonly PUBLIC_CONTACT_ENDPOINT?: string;
+  readonly PUBLIC_WEB3FORMS_ACCESS_KEY?: string;
   readonly PUBLIC_CAREERS_ENDPOINT?: string;
 }
 

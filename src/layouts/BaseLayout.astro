@@ -26,7 +26,21 @@ const organization = {
   slogan: site.tagline,
   description: site.description,
   url: new URL('/', Astro.site).href,
-  logo: new URL('/apple-touch-icon.png', Astro.site).href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  ...(site.contact.legalName && { legalName: site.contact.legalName }),
+  ...(site.contact.gstin && { taxID: site.contact.gstin }),
+  ...(site.contact.email && { email: site.contact.email }),
+  ...(site.contact.phones[0] && { telephone: site.contact.phones[0].replace(/[^+\d]/g, '') }),
+  ...(site.contact.addressParts.street && {
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.contact.addressParts.street,
+      addressLocality: site.contact.addressParts.locality,
+      addressRegion: site.contact.addressParts.region,
+      postalCode: site.contact.addressParts.postalCode,
+      addressCountry: site.contact.addressParts.country,
+    },
+  }),
 };
 ---
 
@@ -52,7 +66,7 @@ const organization = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="theme-color" content="#102b21" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />

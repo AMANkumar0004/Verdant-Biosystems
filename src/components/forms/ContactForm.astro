@@ -4,12 +4,15 @@ import FormShell from './FormShell.astro';
 import { site } from '../../config/site';
 
 const form = 'contact';
+const accessKey = site.forms.web3formsAccessKey;
 ---
 
 <FormShell
   id="contact-form"
-  endpoint={site.forms.contactEndpoint}
-  envName="PUBLIC_CONTACT_ENDPOINT"
+  endpoint={accessKey ? site.forms.web3formsEndpoint : ''}
+  envName="PUBLIC_WEB3FORMS_ACCESS_KEY"
+  hidden={{ access_key: accessKey, from_name: `${site.name} website` }}
+  botcheck
   submitLabel="Send enquiry"
   successMessage="Thank you. Your enquiry has been sent."
 >

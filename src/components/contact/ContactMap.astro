@@ -1,0 +1,86 @@
+---
+/**
+ * Map with a click-to-load facade: nothing is requested from Google until the
+ * visitor asks, which keeps the page fast and avoids third-party cookies by default.
+ */
+import { MapPin } from '@lucide/astro';
+import { site } from '../../config/site';
+
+const { mapQuery } = site.contact;
+const encoded = encodeURIComponent(mapQuery);
+const embedUrl = `https://maps.google.com/maps?q=${encoded}&output=embed`;
+const openUrl = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+---
+
+<div class="relative h-80 overflow-hidden rounded-sm bg-sage md:h-[28rem]" data-map data-src={mapQuery ? embedUrl : undefined}>
+  <svg viewBox="0 0 1200 450" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full" aria-hidden="true">
+    <defs>
+      <pattern id="map-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path d="M48 0H0v48" fill="none" stroke="#102b21" stroke-opacity="0.07"></path>
+      </pattern>
+    </defs>
+    <rect width="1200" height="450" fill="url(#map-grid)"></rect>
+    <path d="M-20 360C160 330 240 400 420 372S700 270 860 296s250 64 380 20V480H-20Z" fill="#b8d89c" opacity="0.45"></path>
+    <g fill="none" stroke="#fff" stroke-linecap="round">
+      <path d="M-20 150C220 190 360 90 600 210s420 20 640 60" stroke-width="16"></path>
+      <path d="M330-20c40 140-30 260 70 500" stroke-width="10"></path>
+      <path d="M840-20C790 120 900 230 800 480" stroke-width="10"></path>
+      <path d="M-20 62h1260M120-20l60 480M1050-20l-30 480M400 300l440-60" stroke-width="4"></path>
+    </g>
+    <g fill="none" stroke="#3f6349" stroke-opacity="0.35">
+      <circle cx="600" cy="210" r="56"></circle>
+      <circle cx="600" cy="210" r="104" stroke-dasharray="3 8"></circle>
+    </g>
+  </svg>
+  <div class="absolute top-[46.6%] left-1/2 -translate-x-1/2 -translate-y-full" aria-hidden="true">
+    <span class="grid size-16 rotate-45 place-items-center rounded-full rounded-br-none bg-forest text-lime shadow-xl">
+      <MapPin size={24} stroke-width={1.5} class="-rotate-45" />
+    </span>
+  </div>
+
+  {
+    mapQuery ? (
+      <div class="absolute inset-x-4 bottom-4 mx-auto flex w-fit max-w-full flex-col items-stretch gap-2 rounded-sm bg-ivory/95 p-3 shadow-lg sm:flex-row md:bottom-8" data-map-controls>
+        <button
+          type="button"
+          data-map-load
+          class="min-h-11 cursor-pointer rounded-sm bg-forest px-5 text-xs font-semibold tracking-[0.14em] text-ivory uppercase transition-colors hover:bg-charcoal"
+        >
+          Show map
+        </button>
+        <a
+          href={openUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="grid min-h-11 place-items-center rounded-sm border border-forest/25 px-5 text-xs font-semibold tracking-[0.14em] text-forest uppercase transition-colors hover:border-forest"
+        >
+          Open in Google Maps<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+    ) : (
+      <p class="absolute inset-x-4 bottom-4 mx-auto w-fit rounded-sm bg-ivory/95 px-5 py-3 text-center text-sm shadow-lg md:bottom-8">
+        <strong class="font-semibold text-forest">Map placeholder.</strong> Facility location to be added.
+      </p>
+    )
+  }
+</div>
+<p class="mt-3 text-xs text-charcoal/65">
+  The map is an approximate location. “Show map” loads it from Google, which may set cookies.
+</p>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((box) => {
+    const src = box.dataset.src;
+    box.querySelector('[data-map-load]')?.addEventListener('click', () => {
+      if (!src) return;
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = 'Map showing the location of the company';
+      frame.className = 'absolute inset-0 size-full border-0';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+      frame.focus();
+    });
+  });
+</script>
